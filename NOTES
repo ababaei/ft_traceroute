@@ -174,3 +174,28 @@ BILAN
 Success : Unlock the mental blockade I had starting working on the main loop
 Learned : How traceroute worked more in detail, and also how to print the source address from an ip header.
 =====================================================
+=====================================================
+SESSION — 25.10.26 15:45
+=====================================================
+
+SESSION TASKS
+-> main loop so it send probe by probe
+-> header file to have a probe struct
+
+- - - - - - - - - - - - - - - - - - - - - - - - -
+JOURNAL
+- - - - - - - - - - - - - - - - - - - - - - - - -
+I've started by understanding a bit more about the implementation of the main loop, it does send probe by probe and then when something is received it parse the
+port number in the UDP header to link the packet to the probed sent. It should then calculate the rtt and assign it to the probe as well as the gateway IP address.
+For now it goes a bit everywhere but the general idea is there. When the DEST_UNREACH icmp packet is received with code 3 (PORT UNREACH) the loop must stop.
+
+I've come to the point where I must use select() in order to check the timeout for each probe and not wait for each one separatly.
+
+ANCHOR FOR NEXT SESSION
+I have to rework the loop from scratch once again I believe because I have to implement the select() function. Before that I need to implement the response decoding.
+that mean what should I do when I receive icmp type 3 or type 11 with different code also. It is not so complicated, following the wikipedia description will help.
+
+BILAN
+Success : Created the struct for a probe and the probe list
+Learned : How the main loop work more in detail, and how select() is useful in this situation, keeping track of timeout for each probe and not for one only.
+=====================================================

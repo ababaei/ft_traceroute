@@ -30,8 +30,14 @@
 #define TIMESTAMP_REPLY 14
 
 #define IP_ADDR "127.0.0.1"
-#define PORT 12345
-#define PAYLOAD_SIZE 24
+#define PORT 33434
+#define PAYLOAD_SIZE 32
+
+typedef struct s_probe {
+    double rtt;
+    char ip_addr[INET_ADDRSTRLEN];
+    int code;
+} t_probe;
 
 typedef struct s_trace_stats {
   char *hostname;                // domain or ip address given by the user
@@ -41,19 +47,10 @@ typedef struct s_trace_stats {
   struct timeval *send_time;
   struct timeval *rec_time;
   double probes_rtt[3];
-  double timestamp;
-  double time_max;
-  double time_min;
-  double time_total;
-  long long ltime_total;
 
   unsigned short max_hops;
   unsigned short current_ttl;
 
-  unsigned short icmp_sequence;
-  unsigned int pckt_tx;  // nb of packet transmitted
-  unsigned int pckt_rx;  // nb of packet received
-  unsigned int error_nb; // nb of error
 
   // for error handling
   unsigned short icmp_type;
@@ -63,22 +60,15 @@ typedef struct s_trace_stats {
                                  // necesserly the target.
 } t_trace_stats;
 
-typedef struct s_trace_options {
-  int verbose;
-} t_trace_options;
-
 extern int g_running;
 extern t_trace_stats *gptr_trace_infos;
 extern t_trace_options *gptr_trace_options;
 
-unsigned short checksum(void *b, int size);
-void fill_icmp(struct icmphdr *packet);
 int trace_loop(t_trace_stats *trace_infos);
 int resolve_hostname(char *hostname, char *ip);
 
 void parse_reply(char *buf, t_trace_stats *trace_infos);
 
-void handle_echo_reply(t_trace_stats *trace_infos);
 void handle_ttl_exceeded(t_trace_stats *trace_infos);
 
 void init_infos(t_trace_stats *trace_infos);

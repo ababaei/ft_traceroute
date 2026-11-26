@@ -28,7 +28,7 @@ void parse_reply(char *buf, t_trace_stats *trace_infos) {
   char source[16];
   // snprintf(source, 16, "%pI4", &ip->saddr);
   inet_ntop(AF_INET, &ip->saddr, source, sizeof(source));
-  printf("%s", source);
+  printf("%s", source); // this is just a test and need to be put elsewhere, not in parsing
 
   if (trace_infos->recv_size == 0)
     printf("ERROR\n");

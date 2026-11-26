@@ -29,6 +29,7 @@ int trace_loop(t_trace_stats *trace_infos) {
   char buffer[64] = {0}; // this is the buffer that will concat the header +
                          // data and will be sent
   socklen_t fromlen = sizeof(from);
+  t_probe probes_list[3]; //this will be used to fill everything needed for each probe (ip, code, rtt)
   // char ip_addr[INET_ADDRSTRLEN];
 
   struct timeval send_time[3];
@@ -76,7 +77,7 @@ int trace_loop(t_trace_stats *trace_infos) {
   datasize = sizeof(struct icmphdr) + PAYLOAD_SIZE;
 
   int timeout = 0;
-  while (current_ttl <= trace_infos->max_hops) {
+  while (g_running) {
       timeout = 0;
       if (setsockopt(sock_udp, IPPROTO_IP, IP_TTL, &current_ttl, sizeof(current_ttl)) < 0) {
           close(sock_udp);
