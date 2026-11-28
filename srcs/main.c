@@ -15,7 +15,6 @@
 
 int g_running = 1;
 t_trace_stats *gptr_trace_infos = NULL;
-t_trace_options *gptr_trace_options = NULL;
 
 void init_infos(t_trace_stats *trace_infos)
 {
@@ -31,11 +30,8 @@ void init_infos(t_trace_stats *trace_infos)
 int main(int argc, char **argv)
 {
     int opt;
-    t_trace_options trace_options;
     t_trace_stats trace_infos;
     gptr_trace_infos = &trace_infos;
-    gptr_trace_options = &trace_options;
-    trace_options.verbose = 0;
     int ret;
 
     if (argc < 2)
@@ -50,9 +46,6 @@ int main(int argc, char **argv)
     {
         switch (opt)
         {
-            case 'v':
-                trace_options.verbose = 1;
-                break;
             case '?':
                 fprintf(stderr, "Usage: %s [-v] hostname\n", argv[0]);
                 exit(EXIT_FAILURE);
@@ -69,11 +62,10 @@ int main(int argc, char **argv)
     if ((ret = trace_loop(&trace_infos)) == -1)
     {
         fprintf(stderr, "Exiting with error: %s\n", strerror(errno));
+        close(trace_infos.udp_sock);
+        close(trace_infos.icmp_sock);
         exit(EXIT_FAILURE);
     }
-
-    if (trace_options.verbose == 1)
-        printf("VERBOSE!\n");
 
     return (ret);
 }

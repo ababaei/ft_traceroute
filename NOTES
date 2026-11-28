@@ -199,3 +199,49 @@ BILAN
 Success : Created the struct for a probe and the probe list
 Learned : How the main loop work more in detail, and how select() is useful in this situation, keeping track of timeout for each probe and not for one only.
 =====================================================
+=====================================================
+SESSION — 26.10.26
+=====================================================
+
+SESSION TASKS
+-> rework main loop with select()
+
+- - - - - - - - - - - - - - - - - - - - - - - - -
+JOURNAL
+- - - - - - - - - - - - - - - - - - - - - - - - -
+I wrote the logic on paper which helped me a lot. It was a lot easier to code the main loop, and I implemented the select() function with the different return.
+Im not sure about the rtt assignation because the probes may come back in a different order.
+
+ANCHOR FOR NEXT SESSION
+work on parsing with the icmp type 3 or 11. And find a solution for the RTT for each probe, so work on probe assignation which mean parse the UDP header and compare the port. Also need to work on port assignation on sending.
+
+BILAN
+Success : Main loop is way better and select is now set up.
+Learned : How select has a set of function to create a fds set and set it to zero.
+=====================================================
+=====================================================
+SESSION — 27.10.26
+=====================================================
+
+SESSION TASKS
+-> parsing type 3 and type 11 icmp msgs
+-> get to the UDP header to get the port for assignation
+-> add start and end time in probe struct
+
+- - - - - - - - - - - - - - - - - - - - - - - - -
+JOURNAL
+- - - - - - - - - - - - - - - - - - - - - - - - -
+I've done quiete some correction on indentation. And cleaned up a lot of stuff that was useless coming from ft_ping.
+I've added start and end time in the probe struct.
+PORT is now starting a 33434 and incrementing with current_ttl.
+Parsing is partly done, type 3 code 3, type 3 with other code and type 11 are done.
+Getting to the udp header isnt done yet need to work on that still.
+
+ANCHOR FOR NEXT SESSION
+Continue figuring out how to acces udp header.
+It will unlock the next steps which are assigning parsed info into the correct probe struct.
+
+BILAN
+Success :A lot of cleaning and arranging the code. Parsing also, and general understanding is way better.
+Learned :ICMP has defined type and code in its header file
+=====================================================
