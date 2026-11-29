@@ -1,4 +1,4 @@
-#include "ft_trace.h"
+#include "ft_traceroute.h"
 #include <netinet/in.h>
 #include <string.h>
 
@@ -20,10 +20,7 @@ void init_infos(t_trace_stats *trace_infos)
 {
     memset(trace_infos->ip_addr, 0, INET_ADDRSTRLEN);
     trace_infos->recv_size = 0;
-    trace_infos->timestamp = 0;
     trace_infos->ttl = 1;
-    trace_infos->icmp_sequence = 0;
-
     trace_infos->max_hops = 30;
 }
 

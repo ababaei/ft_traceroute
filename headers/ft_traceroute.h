@@ -73,8 +73,6 @@ int resolve_hostname(char *hostname, char *ip);
 
 void parse_reply(char *buf, t_trace_stats *trace_infos, t_probe *probes_list);
 
-void handle_ttl_exceeded(t_trace_stats *trace_infos);
-
 void init_infos(t_trace_stats *trace_infos);
 double time_diff(struct timeval *send_time, struct timeval *rec_time);
 

@@ -1,4 +1,4 @@
-#include "ft_trace.h"
+#include "ft_traceroute.h"
 
 // This is the main logic file, here the trace probe will be sent and will wait
 // for a response for a given duration

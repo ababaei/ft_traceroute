@@ -11,10 +11,8 @@ SRCS = ./srcs/main.c \
 	   ./srcs/signal_handler.c \
 	   ./srcs/display_infos.c \
 	   ./srcs/trace_utils.c \
-	   ./srcs/handle_ttl_exceeded.c \
-	   ./srcs/handle_echo_reply.c
 
-		
+
 OBJS = $(SRCS:.c=.o)
 
 all : $(NAME)

@@ -1,4 +1,4 @@
-#include "ft_trace.h"
+#include "ft_traceroute.h"
 
 //This is used so we can quit cleanly on CTRL+C
 // gptr_trace_infos is eclared inside the main function
