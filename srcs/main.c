@@ -62,5 +62,7 @@ int main(int argc, char **argv)
         exit(EXIT_FAILURE);
     }
 
+    close(trace_infos.udp_sock);
+    close(trace_infos.icmp_sock);
     return (ret);
 }

@@ -55,7 +55,7 @@ int trace_loop(t_trace_stats *trace_infos) {
 
     while (current_ttl <= trace_infos->max_hops && g_running) {
         FD_ZERO(&readfds);
-        FD_SET(0, &readfds);
+        FD_SET(trace_infos->icmp_sock, &readfds);
         memset(probes_list, 0, sizeof(t_probe) * 3);
         timeout = 0;
 
@@ -69,18 +69,18 @@ int trace_loop(t_trace_stats *trace_infos) {
             sendto(trace_infos->udp_sock, buffer, datasize, 0, (struct sockaddr *)&dest, sizeof(dest));
             gettimeofday(&send_time[i], NULL);
             //here maybe store send timestamp for each packets
-            if ((retval = select(1, &readfds, NULL, NULL, &tv)) == -1)
+            if ((retval = select(trace_infos->icmp_sock + 1, &readfds, NULL, NULL, &tv)) == -1)
             {
                 fprintf(stderr, "Error on function select(): %s\n", strerror(errno));
                 return(-1); //not sure about this return
             }
             else if (retval)
             {
-                printf("TEST IF RETVAL\n");
                 //recv and parsing
                 //need to use FD_ISSET
-                if (FD_ISSET(0, &readfds))
+                if (FD_ISSET(trace_infos->icmp_sock, &readfds))
                 {
+                    printf("TEST IF RETVAL\n");
                     if ((trace_infos->recv_size = recvfrom(trace_infos->icmp_sock, recvbuf, sizeof(recvbuf), 0, (struct sockaddr *)&from, &fromlen)) == -1) {
                         fprintf(stderr, "Error receiving on raw socket with error: %s\n", strerror(errno));
                         return (-1);
