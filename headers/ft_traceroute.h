@@ -18,6 +18,7 @@
 #include <sys/types.h>
 #include <threads.h>
 #include <unistd.h>
+#include <netinet/ip.h>
 #include <netinet/udp.h>
 
 // ICMP MESSAGE TYPE

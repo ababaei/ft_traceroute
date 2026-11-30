@@ -76,6 +76,7 @@ int trace_loop(t_trace_stats *trace_infos) {
             }
             else if (retval)
             {
+                printf("TEST IF RETVAL\n");
                 //recv and parsing
                 //need to use FD_ISSET
                 if (FD_ISSET(0, &readfds))
@@ -91,6 +92,7 @@ int trace_loop(t_trace_stats *trace_infos) {
             }
             else
             {
+                printf("TIMEOUT\n");
                 //timeout
             }
         }

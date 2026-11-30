@@ -1,6 +1,4 @@
 #include "ft_traceroute.h"
-#include <netinet/in.h>
-#include <string.h>
 
 /*****************************************************
  *

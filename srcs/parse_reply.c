@@ -1,16 +1,19 @@
 #include "ft_traceroute.h"
+#include <netinet/udp.h>
 
 void parse_reply(char *buf, t_trace_stats *trace_infos, t_probe *probes_list) {
     struct icmphdr *icmp_ptr;
     struct iphdr *ip = (struct iphdr *)buf;
     struct udphdr *udp_ptr;
+    struct iphdr *inner_iphdr;
     int i = 0;
 
     struct timeval tmp_end_time;
     gettimeofday(&tmp_end_time, NULL);
 
     icmp_ptr = (struct icmphdr *)(buf + (ip->ihl * 4));
-    udp_ptr = (struct udphdr *)(buf + (ip->ihl * 4)); //need to check that if its working
+    inner_iphdr = (struct iphdr *)(buf + (ip->ihl * 4) + sizeof(*icmp_ptr)); //need to check that if its working
+    udp_ptr = (struct udphdr *)(buf + (ip->ihl * 4) + sizeof(*icmp_ptr) + (inner_iphdr->ihl * 4));
     printf("udp: %d", udp_ptr->len);
 
     inet_ntop(AF_INET, &ip->saddr, trace_infos->from_ip, INET_ADDRSTRLEN);
