@@ -21,16 +21,6 @@
 #include <netinet/ip.h>
 #include <netinet/udp.h>
 
-// ICMP MESSAGE TYPE
-#define ECHO_REPLY 0
-#define ECHO_REQUEST 8
-#define DEST_UNREACH 3
-#define SRC_QUENCH 4
-#define REDIRECT 5
-#define TTL_EXCEED 11
-#define PRM_PROBLEM 12
-#define TIMESTAMP_REPLY 14
-
 #define IP_ADDR "127.0.0.1"
 #define PORT 33434
 #define PAYLOAD_SIZE 60

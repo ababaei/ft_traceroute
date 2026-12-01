@@ -245,3 +245,27 @@ BILAN
 Success :A lot of cleaning and arranging the code. Parsing also, and general understanding is way better.
 Learned :ICMP has defined type and code in its header file
 =====================================================
+=====================================================
+SESSION — 01.12.26
+=====================================================
+
+SESSION TASKS
+
+- - - - - - - - - - - - - - - - - - - - - - - - -
+JOURNAL
+- - - - - - - - - - - - - - - - - - - - - - - - -
+I've done some sessions that I haven not transcripted here so I have done quite some.
+I have a functional loop that stop when it receive a type 3 code 3 ICMP message, port unreach.
+I use select to check on the ICMP socket readiness.
+It decode and access the UDP header and print the source IP.
+I also have to manage all the other error code from ICMP messages.
+I've manage to access UDP port from icmp response and use it to assign info to the right probe.
+
+ANCHOR FOR NEXT SESSION
+Continue to code the parse_reply section with safeguards and check that everything is filled for each probe.
+After that display and error code usage in the display section should be done.
+
+BILAN
+Success :A lot has been done, I have a functionnal ft_traceroute, the port situation is managed and its coming along nicely
+Learned : inet_* functions are used for IP address and htons, ntohs, etc for other network infos like ports
+=====================================================

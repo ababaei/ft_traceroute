@@ -51,21 +51,21 @@ int trace_loop(t_trace_stats *trace_infos) {
 
     dest.sin_family = AF_INET;
     datasize = PAYLOAD_SIZE;
-    int timeout = 0;
+    // int timeout = 0;
 
     while (current_ttl <= trace_infos->max_hops && g_running) {
         FD_ZERO(&readfds);
         FD_SET(trace_infos->icmp_sock, &readfds);
         memset(probes_list, 0, sizeof(t_probe) * 3);
-        timeout = 0;
+        // timeout = 0;
 
         if (setsockopt(trace_infos->udp_sock, IPPROTO_IP, IP_TTL, &current_ttl, sizeof(current_ttl)) < 0) {
             fprintf(stderr, "Error setting TTL: %s\n", strerror(errno));
             return(-1);
         }
-        dest.sin_port = htons(PORT) + current_ttl;
 
         for (int i = 0; i < 3; i++) {
+            dest.sin_port = htons(PORT + (current_ttl - 1) * 3 + i);
             sendto(trace_infos->udp_sock, buffer, datasize, 0, (struct sockaddr *)&dest, sizeof(dest));
             gettimeofday(&send_time[i], NULL);
             //here maybe store send timestamp for each packets
@@ -80,7 +80,7 @@ int trace_loop(t_trace_stats *trace_infos) {
                 //need to use FD_ISSET
                 if (FD_ISSET(trace_infos->icmp_sock, &readfds))
                 {
-                    printf("TEST IF RETVAL\n");
+                    // printf("TEST IF RETVAL\n");
                     if ((trace_infos->recv_size = recvfrom(trace_infos->icmp_sock, recvbuf, sizeof(recvbuf), 0, (struct sockaddr *)&from, &fromlen)) == -1) {
                         fprintf(stderr, "Error receiving on raw socket with error: %s\n", strerror(errno));
                         return (-1);
@@ -98,7 +98,7 @@ int trace_loop(t_trace_stats *trace_infos) {
         }
 
         trace_infos->current_ttl = current_ttl;
-        display_received(trace_infos, timeout);
+        //display_received(trace_infos, timeout);
         current_ttl++;
     }
     return (1);
