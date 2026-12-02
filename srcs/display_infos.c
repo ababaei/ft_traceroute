@@ -60,14 +60,12 @@ void display_transmit(t_trace_stats *trace_infos)
     printf("\n");
 }
 
-void display_received(t_trace_stats *trace_infos, int timeout)
+void display_received(t_trace_stats *trace_infos, t_probe *probes_list)
 {
-    printf("%d ", trace_infos->current_ttl);
+    printf("%d  ", trace_infos->current_ttl);
+    printf("%s  ", trace_infos->from_ip);
     for (int i = 0; i < 3; i++) {
-        if (timeout)
-            printf("* ");
-        else
-            printf("p%d %.3f ", i, trace_infos->probes_rtt[i]);
+            printf("%.3f ms  ", probes_list[i].rtt);
     }
     printf("\n");
 }

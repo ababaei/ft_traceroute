@@ -269,3 +269,28 @@ BILAN
 Success :A lot has been done, I have a functionnal ft_traceroute, the port situation is managed and its coming along nicely
 Learned : inet_* functions are used for IP address and htons, ntohs, etc for other network infos like ports
 =====================================================
+=====================================================
+SESSION — 02.12.26
+=====================================================
+
+SESSION TASKS
+->parse_reply safeguards (check for protocole)
+->Filling the probe struct
+->Rework the display
+- - - - - - - - - - - - - - - - - - - - - - - - -
+JOURNAL
+- - - - - - - - - - - - - - - - - - - - - - - - -
+Very good session today, I make a lot of progress, a lot of safeguards have been added. I still don't check for correct TTL so very
+late response might be a problem.
+The probes are filled as necessary, with code, IP, start and end time, and RTT.
+The display has been done and it's very much the same as the original traceroute.
+I still need to use the icmp code other than code 3 with the flags.
+
+ANCHOR FOR NEXT SESSION
+Use the probes code to display flags when code is not type 3 code 3.
+
+BILAN
+Success :Again a lot has been done, safeguards for the pointers, the port and the protocole. Display is near completed except the code flags and
+im approaching the end.
+Learned : Be very careful with pointer deep and shallow copy, what you pass in functions could make your program segfault.
+=====================================================

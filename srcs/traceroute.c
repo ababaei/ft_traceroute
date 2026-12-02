@@ -1,4 +1,5 @@
 #include "ft_traceroute.h"
+#include <sys/time.h>
 
 // This is the main logic file, here the trace probe will be sent and will wait
 // for a response for a given duration
@@ -17,12 +18,7 @@ int trace_loop(t_trace_stats *trace_infos) {
     t_probe probes_list[3]; //this will be used to fill everything needed for each probe (ip, code, rtt)
     // char ip_addr[INET_ADDRSTRLEN];
 
-    struct timeval send_time[3];
-    struct timeval rec_time[3];
-
     struct timeval tv;
-    tv.tv_sec = 3;
-    tv.tv_usec = 0;
 
     // Creating a raw socket for IPV4 and ICMP protocol
     if ((trace_infos->icmp_sock = socket(AF_INET, SOCK_RAW, IPPROTO_ICMP)) == -1) {
@@ -54,8 +50,7 @@ int trace_loop(t_trace_stats *trace_infos) {
     // int timeout = 0;
 
     while (current_ttl <= trace_infos->max_hops && g_running) {
-        FD_ZERO(&readfds);
-        FD_SET(trace_infos->icmp_sock, &readfds);
+
         memset(probes_list, 0, sizeof(t_probe) * 3);
         // timeout = 0;
 
@@ -65,9 +60,15 @@ int trace_loop(t_trace_stats *trace_infos) {
         }
 
         for (int i = 0; i < 3; i++) {
+            FD_ZERO(&readfds);
+            FD_SET(trace_infos->icmp_sock, &readfds);
+            tv.tv_sec = 3;
+            tv.tv_usec = 0;
+
             dest.sin_port = htons(PORT + (current_ttl - 1) * 3 + i);
             sendto(trace_infos->udp_sock, buffer, datasize, 0, (struct sockaddr *)&dest, sizeof(dest));
-            gettimeofday(&send_time[i], NULL);
+            // gettimeofday(&send_time[i], NULL);
+            gettimeofday(&(probes_list[i].start_time), NULL);
             //here maybe store send timestamp for each packets
             if ((retval = select(trace_infos->icmp_sock + 1, &readfds, NULL, NULL, &tv)) == -1)
             {
@@ -85,7 +86,6 @@ int trace_loop(t_trace_stats *trace_infos) {
                         fprintf(stderr, "Error receiving on raw socket with error: %s\n", strerror(errno));
                         return (-1);
                     } else if (trace_infos->recv_size > 0) {
-                        gettimeofday(&rec_time[i], NULL); //you can't assume the position of probes coming back
                         parse_reply(recvbuf, trace_infos, probes_list);
                     }
                 }
@@ -98,7 +98,7 @@ int trace_loop(t_trace_stats *trace_infos) {
         }
 
         trace_infos->current_ttl = current_ttl;
-        //display_received(trace_infos, timeout);
+        display_received(trace_infos, probes_list);
         current_ttl++;
     }
     return (1);

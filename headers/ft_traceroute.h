@@ -29,8 +29,8 @@ typedef struct s_probe {
     double rtt;
     char ip_addr[INET_ADDRSTRLEN];
     int code;
-    struct timeval *start_time;
-    struct timeval *end_time;
+    struct timeval start_time;
+    struct timeval end_time;
 } t_probe;
 
 typedef struct s_trace_stats {
@@ -68,7 +68,7 @@ void init_infos(t_trace_stats *trace_infos);
 double time_diff(struct timeval *send_time, struct timeval *rec_time);
 
 void display_transmit(t_trace_stats *trace_infos);
-void display_received(t_trace_stats *trace_infos, int timeout);
+void display_received(t_trace_stats *trace_infos, t_probe *probes_list);
 void display_stats(t_trace_stats *trace_infos);
 
 void handle_sigint(int signum);
