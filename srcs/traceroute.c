@@ -62,7 +62,7 @@ int trace_loop(t_trace_stats *trace_infos) {
         for (int i = 0; i < 3; i++) {
             FD_ZERO(&readfds);
             FD_SET(trace_infos->icmp_sock, &readfds);
-            tv.tv_sec = 3;
+            tv.tv_sec = 1;
             tv.tv_usec = 0;
 
             dest.sin_port = htons(PORT + (current_ttl - 1) * 3 + i);
@@ -92,7 +92,8 @@ int trace_loop(t_trace_stats *trace_infos) {
             }
             else
             {
-                printf("TIMEOUT\n");
+                probes_list[i].code = 3;
+                // printf("TIMEOUT\n");
                 //timeout
             }
         }

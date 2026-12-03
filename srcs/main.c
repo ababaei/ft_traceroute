@@ -37,7 +37,7 @@ int main(int argc, char **argv)
 
     signal(SIGINT, handle_sigint);
 
-    while ((opt = getopt(argc, argv, "v?")) != -1)
+    while ((opt = getopt(argc, argv, "?")) != -1)
     {
         switch (opt)
         {

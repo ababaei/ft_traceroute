@@ -65,5 +65,5 @@ void parse_reply(char *buf, t_trace_stats *trace_infos, t_probe *probes_list) {
     // printf("END:%p\n",probes_list[i].end_time);
     probes_list[i].rtt = time_diff(&(probes_list[i].start_time), &(probes_list[i].end_time));
     probes_list[i].code = trace_infos->icmp_code;
-    strlcpy(probes_list[i].ip_addr, trace_infos->from_ip, INET_ADDRSTRLEN);
+    strlcpy(probes_list[i].from_ip, trace_infos->from_ip, INET_ADDRSTRLEN);
 }

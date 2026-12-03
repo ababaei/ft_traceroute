@@ -23,11 +23,11 @@
 
 #define IP_ADDR "127.0.0.1"
 #define PORT 33434
-#define PAYLOAD_SIZE 60
+#define PAYLOAD_SIZE 32
 
 typedef struct s_probe {
     double rtt;
-    char ip_addr[INET_ADDRSTRLEN];
+    char from_ip[INET_ADDRSTRLEN];
     int code;
     struct timeval start_time;
     struct timeval end_time;

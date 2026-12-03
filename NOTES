@@ -267,7 +267,7 @@ After that display and error code usage in the display section should be done.
 
 BILAN
 Success :A lot has been done, I have a functionnal ft_traceroute, the port situation is managed and its coming along nicely
-Learned : inet_* functions are used for IP address and htons, ntohs, etc for other network infos like ports
+Learned : inet_* functions are used for IP addresses and htons, ntohs, etc for other network infos like ports
 =====================================================
 =====================================================
 SESSION — 02.12.26
@@ -293,4 +293,30 @@ BILAN
 Success :Again a lot has been done, safeguards for the pointers, the port and the protocole. Display is near completed except the code flags and
 im approaching the end.
 Learned : Be very careful with pointer deep and shallow copy, what you pass in functions could make your program segfault.
+=====================================================
+=====================================================
+SESSION — 03.12.26
+=====================================================
+
+SESSION TASKS
+->Display flags for code other than type 3 code 3
+->review what should be done when packets are ignored or in timeout
+- - - - - - - - - - - - - - - - - - - - - - - - -
+JOURNAL
+- - - - - - - - - - - - - - - - - - - - - - - - -
+Good work done today also, display is 90% done I would say I still need to verify it
+one last time against the real traceroute.
+Biggest things to recheck are the error flags.
+I also did so it reprint the address if its not the same between probes.
+
+Continued a bit after writing this session note. Error code flag
+has been tested and real packets size fixed.
+
+ANCHOR FOR NEXT SESSION
+I need to fix the getopt function because subjuct ask for --help function.
+It seems there is a getopt long function that can be used for that.
+
+BILAN
+Success : Nearly finished the project, display is done with code error flags and real packet size
+Learned :There is a getopt_long function to manage long option.
 =====================================================
