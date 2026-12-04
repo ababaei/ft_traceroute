@@ -60,8 +60,6 @@ case "$1" in
               echo "route type blackhole -> silent drop (expect *)" ;;
     arrive)   need_root; clear_rules; inrtr ip addr add "$TARGET"/32 dev dummy0
               echo "router owns $TARGET -> port unreachable (code 3), normal end of trace" ;;
-    mtu)      need_root; inrtr ip link set dummy0 mtu "${2:-600}"
-              echo "dummy0 mtu = ${2:-600}" ;;
     status)   need_root; inrtr ip route; inrtr ip addr show dummy0 ;;
     capture)  need_root; tcpdump -ni veth-host icmp ;;
     *) cat <<EOF
@@ -70,10 +68,9 @@ Usage: sudo $0 <command>
   reset     no special route, packets vanish (tests *)
   noroute   no route on router         -> code 0 (!N)
   host      unreachable route          -> code 1 (!H)
-  admin     prohibit route             -> code 13 (!A)
+  admin     prohibit route             -> code 13 (!X)
   silent    blackhole route            -> * (no ICMP)
   arrive    target is local to router  -> code 3 (normal arrival)
-  mtu [n]   set dummy0 MTU (for the !F test)
 EOF
        ;;
 esac

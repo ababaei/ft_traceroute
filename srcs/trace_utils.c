@@ -12,8 +12,6 @@ int resolve_hostname(char *hostname, char *ip)
     struct sockaddr_in *ipv4;
     int status;
 
-    //printf("host: %s\n", hostname);
-    //printf("ip: %s\n", ip);
     memset(&hints, 0, sizeof(hints));
     hints.ai_family = AF_INET;
     hints.ai_socktype = SOCK_STREAM;

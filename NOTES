@@ -320,3 +320,22 @@ BILAN
 Success : Nearly finished the project, display is done with code error flags and real packet size
 Learned :There is a getopt_long function to manage long option.
 =====================================================
+=====================================================
+SESSION — 03.12.26
+=====================================================
+
+SESSION TASKS
+->use getopt_long to manage the --help flag
+->Test all error code with script
+- - - - - - - - - - - - - - - - - - - - - - - - -
+JOURNAL
+- - - - - - - - - - - - - - - - - - - - - - - - -
+
+
+ANCHOR FOR NEXT SESSION
+
+
+BILAN
+Success :
+Learned :
+=====================================================

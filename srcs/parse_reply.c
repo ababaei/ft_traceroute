@@ -1,10 +1,4 @@
 #include "ft_traceroute.h"
-#include <arpa/inet.h>
-#include <netinet/in.h>
-#include <netinet/ip.h>
-#include <netinet/ip_icmp.h>
-#include <netinet/udp.h>
-#include <string.h>
 
 void parse_reply(char *buf, t_trace_stats *trace_infos, t_probe *probes_list) {
     struct icmphdr *icmp_ptr;
@@ -44,9 +38,6 @@ void parse_reply(char *buf, t_trace_stats *trace_infos, t_probe *probes_list) {
     else
         return;
 
-    // printf("%s ", trace_infos->from_ip);// this is just a test and need to be put elsewhere, not in parsing
-    // printf("PORT=%d\n", (ntohs(from_port) - PORT) % 3);
-
     trace_infos->icmp_type = icmp_ptr->type;
     trace_infos->icmp_code = icmp_ptr->code;
 
@@ -61,8 +52,6 @@ void parse_reply(char *buf, t_trace_stats *trace_infos, t_probe *probes_list) {
         return;
 
     probes_list[i].end_time = tmp_end_time;
-    // printf("START:%p\n",probes_list[i]->start_time);
-    // printf("END:%p\n",probes_list[i].end_time);
     probes_list[i].rtt = time_diff(&(probes_list[i].start_time), &(probes_list[i].end_time));
     probes_list[i].code = trace_infos->icmp_code;
     strlcpy(probes_list[i].from_ip, trace_infos->from_ip, INET_ADDRSTRLEN);

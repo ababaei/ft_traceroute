@@ -4,7 +4,6 @@
 #include <arpa/inet.h>
 #include <bits/types/struct_timeval.h>
 #include <errno.h>
-#include <math.h>
 #include <netdb.h>
 #include <netinet/in.h>
 #include <netinet/ip_icmp.h>
@@ -20,8 +19,8 @@
 #include <unistd.h>
 #include <netinet/ip.h>
 #include <netinet/udp.h>
+#include <getopt.h>
 
-#define IP_ADDR "127.0.0.1"
 #define PORT 33434
 #define PAYLOAD_SIZE 32
 
@@ -53,7 +52,7 @@ typedef struct s_trace_stats {
     unsigned short icmp_code;
     unsigned short id;
     char from_ip[INET_ADDRSTRLEN]; // ip address of the error emitter, not
-                                 // necesserly the target.
+                                   // necesserly the target.
 } t_trace_stats;
 
 extern int g_running;

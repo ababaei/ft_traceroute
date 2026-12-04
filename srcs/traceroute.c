@@ -16,7 +16,6 @@ int trace_loop(t_trace_stats *trace_infos) {
     int retval = 0;
     socklen_t fromlen = sizeof(from);
     t_probe probes_list[3]; //this will be used to fill everything needed for each probe (ip, code, rtt)
-    // char ip_addr[INET_ADDRSTRLEN];
 
     struct timeval tv;
 
@@ -67,13 +66,13 @@ int trace_loop(t_trace_stats *trace_infos) {
 
             dest.sin_port = htons(PORT + (current_ttl - 1) * 3 + i);
             sendto(trace_infos->udp_sock, buffer, datasize, 0, (struct sockaddr *)&dest, sizeof(dest));
-            // gettimeofday(&send_time[i], NULL);
+
             gettimeofday(&(probes_list[i].start_time), NULL);
-            //here maybe store send timestamp for each packets
+
             if ((retval = select(trace_infos->icmp_sock + 1, &readfds, NULL, NULL, &tv)) == -1)
             {
                 fprintf(stderr, "Error on function select(): %s\n", strerror(errno));
-                return(-1); //not sure about this return
+                return(-1);
             }
             else if (retval)
             {
@@ -81,7 +80,6 @@ int trace_loop(t_trace_stats *trace_infos) {
                 //need to use FD_ISSET
                 if (FD_ISSET(trace_infos->icmp_sock, &readfds))
                 {
-                    // printf("TEST IF RETVAL\n");
                     if ((trace_infos->recv_size = recvfrom(trace_infos->icmp_sock, recvbuf, sizeof(recvbuf), 0, (struct sockaddr *)&from, &fromlen)) == -1) {
                         fprintf(stderr, "Error receiving on raw socket with error: %s\n", strerror(errno));
                         return (-1);
@@ -92,9 +90,8 @@ int trace_loop(t_trace_stats *trace_infos) {
             }
             else
             {
-                probes_list[i].code = 3;
-                // printf("TIMEOUT\n");
                 //timeout
+                probes_list[i].code = 3;
             }
         }
 

@@ -1,15 +1,6 @@
 #include "ft_traceroute.h"
-
-/*****************************************************
- *
- * Main function file, take one argument as the hostname.
- * The idea is to first resolve the domain name to have an IP address
- * then we can create the socket and bind it.
- * With our ICMP packet prepared we can then send it over in a loop, and
- * read for replies. After analyzing a reply we can display the result and fill the stats
- *
- * Here we are only checking the arg, the options and running the loop if everything is ok
- *****************************************************/
+#include <stdio.h>
+#include <stdlib.h>
 
 int g_running = 1;
 t_trace_stats *gptr_trace_infos = NULL;
@@ -29,25 +20,34 @@ int main(int argc, char **argv)
     gptr_trace_infos = &trace_infos;
     int ret;
 
+    static struct option long_options[] =
+    {
+        {"help", optional_argument, NULL, 'h'},
+        {NULL, 0, NULL, 0}
+    };
+
     if (argc < 2)
     {
-        fprintf(stderr, "Usage: %s [-v] hostname\n", argv[0]);
+        fprintf(stderr, "Usage: %s <hostname>\n", argv[0]);
         exit(EXIT_FAILURE);
     }
 
     signal(SIGINT, handle_sigint);
 
-    while ((opt = getopt(argc, argv, "?")) != -1)
+    while ((opt = getopt_long(argc, argv, "h", long_options, NULL)) != -1)
     {
         switch (opt)
         {
+            case 'h':
+                fprintf(stderr, "Usage: %s <hostname>\n", argv[0]);
+                exit(EXIT_FAILURE);
             case '?':
-                fprintf(stderr, "Usage: %s [-v] hostname\n", argv[0]);
                 exit(EXIT_FAILURE);
         }
     }
 
     init_infos(&trace_infos);
+    gptr_trace_infos = &trace_infos;
     if ((trace_infos.hostname = strdup(argv[optind])) == NULL)
     {
         fprintf(stderr, "Error copying hostname: %s\n", strerror(errno));
@@ -56,7 +56,6 @@ int main(int argc, char **argv)
 
     if ((ret = trace_loop(&trace_infos)) == -1)
     {
-        fprintf(stderr, "Exiting with error: %s\n", strerror(errno));
         close(trace_infos.udp_sock);
         close(trace_infos.icmp_sock);
         exit(EXIT_FAILURE);
